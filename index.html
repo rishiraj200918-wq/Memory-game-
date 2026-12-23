@@ -1,0 +1,821 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memory Testing Game</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background:
+    radial-gradient(circle at top left,#4338ca,transparent 40%),
+    radial-gradient(circle at bottom right,#0e7490,transparent 40%),
+    #080d20;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    background: rgba(15,23,42,0.95);
+    border: 1px solid #64748b;
+    border-radius: 25px;
+    padding: 22px;
+    text-align: center;
+    box-shadow: 0 0 35px #6366f155;
+}
+
+.college {
+    background: linear-gradient(90deg,#312e81,#7c3aed);
+    padding: 17px 8px;
+    border-radius: 15px;
+    border: 1px solid #a78bfa;
+    margin-bottom: 22px;
+}
+
+.college h3 {
+    color: #fde68a;
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+.college h2 {
+    color: white;
+    font-size: 17px;
+    margin-top: 8px;
+}
+
+.tag {
+    color: #67e8f9;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-top: 7px;
+}
+
+.logo {
+    font-size: 48px;
+    margin-bottom: 5px;
+}
+
+h1 {
+    color: #c4b5fd;
+    font-size: 28px;
+    margin-bottom: 7px;
+}
+
+.subtitle {
+    color: #94a3b8;
+    margin-bottom: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    border: 2px solid #818cf8;
+    outline: none;
+    font-size: 18px;
+    text-align: center;
+    background: #1e293b;
+    color: white;
+    margin: 15px 0;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg,#7c3aed,#2563eb);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 20px #818cf8;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 9px;
+    margin: 20px 0;
+}
+
+.stat {
+    padding: 13px 5px;
+    background: #1e293b;
+    border-radius: 12px;
+    border-bottom: 3px solid #818cf8;
+}
+
+.stat p {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.stat h2 {
+    margin-top: 6px;
+    color: #facc15;
+    font-size: 23px;
+}
+
+.progress {
+    height: 9px;
+    background: #334155;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg,#22d3ee,#a78bfa);
+    transition: width 0.4s;
+}
+
+.level-title {
+    font-size: 23px;
+    margin: 15px 0;
+    color: #67e8f9;
+}
+
+.timer-box {
+    font-size: 17px;
+    font-weight: bold;
+    margin: 15px 0;
+    color: #facc15;
+}
+
+.number-box {
+    min-height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px 8px;
+    border-radius: 17px;
+    background: #312e81;
+    border: 2px solid #a78bfa;
+    font-size: clamp(25px, 8vw, 38px);
+    font-weight: bold;
+    letter-spacing: 5px;
+    margin: 20px 0;
+    word-break: break-all;
+    overflow-wrap: anywhere;
+    transition: 0.4s;
+}
+
+.instruction {
+    color: #cbd5e1;
+    font-size: 15px;
+    margin: 15px 0;
+}
+
+.message {
+    min-height: 55px;
+    font-size: 17px;
+    font-weight: bold;
+    margin: 15px 0;
+    line-height: 1.5;
+}
+
+.correct {
+    color: #4ade80;
+}
+
+.wrong {
+    color: #fb7185;
+}
+
+.timer-warning {
+    color: #fb7185;
+}
+
+#result {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 18px;
+    border: 1px solid #facc15;
+}
+
+#result h2 {
+    color: #facc15;
+    margin: 15px 0;
+}
+
+.final-score {
+    font-size: 43px;
+    color: #4ade80;
+    margin: 15px;
+}
+
+.small {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-top: 20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- COLLEGE HEADER -->
+
+    <div class="college">
+        <h3>ENGINEERING IDEATION 1</h3>
+        <h2>MUTHAYAMMAL ENGINEERING COLLEGE</h2>
+        <p class="tag">INNOVATE • THINK • CREATE</p>
+    </div>
+
+    <div class="logo">🧠</div>
+    <h1>MEMORY MASTER</h1>
+    <p class="subtitle">Challenge Your Brain Power!</p>
+
+    <!-- START SCREEN -->
+
+    <div id="startScreen">
+
+        <h3>WELCOME PLAYER!</h3>
+
+        <input
+        type="text"
+        id="playerName"
+        placeholder="Enter Your Name"
+        maxlength="30">
+
+        <button onclick="startGame()">
+            START GAME 🚀
+        </button>
+
+        <p class="small">
+            10 Levels | +10 Correct | -5 Wrong
+        </p>
+
+    </div>
+
+    <!-- GAME SCREEN -->
+
+    <div id="gameScreen" class="hidden">
+
+        <div class="stats">
+
+            <div class="stat">
+                <p>LEVEL</p>
+                <h2 id="level">1</h2>
+            </div>
+
+            <div class="stat">
+                <p>SCORE</p>
+                <h2 id="score">0</h2>
+            </div>
+
+            <div class="stat">
+                <p>PLAYER</p>
+                <h2 id="playerDisplay"
+                style="font-size:13px;overflow-wrap:anywhere">
+                </h2>
+            </div>
+
+        </div>
+
+        <div class="progress">
+            <div class="progress-bar"
+            id="progressBar"></div>
+        </div>
+
+        <h2 class="level-title" id="levelTitle">
+            LEVEL 1
+        </h2>
+
+        <p class="instruction" id="instruction">
+            Observe the numbers carefully!
+        </p>
+
+        <div class="timer-box" id="timer">
+            TIME: 5 SEC
+        </div>
+
+        <div class="number-box" id="numberBox">
+            123
+        </div>
+
+        <div id="answerSection" class="hidden">
+
+            <p class="instruction">
+                Enter the numbers in the same order!
+            </p>
+
+            <input
+            type="text"
+            id="answerInput"
+            placeholder="Enter your answer"
+            inputmode="numeric"
+            autocomplete="off">
+
+            <button onclick="submitAnswer()">
+                SUBMIT ANSWER 🎯
+            </button>
+
+        </div>
+
+        <div class="message" id="message"></div>
+
+    </div>
+
+    <!-- RESULT SCREEN -->
+
+    <div id="result" class="hidden">
+
+        <div class="logo">🏆</div>
+
+        <h2 id="resultTitle">GAME OVER!</h2>
+
+        <h3 id="finalName"></h3>
+
+        <p>YOUR FINAL SCORE</p>
+
+        <div class="final-score" id="finalScore">
+            0
+        </div>
+
+        <p id="finalLevel"></p>
+
+        <p id="finalMessage"></p>
+
+        <button onclick="restartGame()">
+            RESTART GAME 🔄
+        </button>
+
+    </div>
+
+    <p class="small">
+        ENGINEERING IDEATION 1 | MEMORY MASTER
+    </p>
+
+</div>
+
+<script>
+
+// GAME VARIABLES
+
+let player = "";
+let level = 1;
+let score = 0;
+let numbers = "";
+let timerInterval;
+let timeLeft = 5;
+let gameEnded = false;
+let phase = "";
+
+// DIFFERENT LEVEL COLOURS
+
+const levelColors = [
+    "#7c3aed",
+    "#0284c7",
+    "#059669",
+    "#ea580c",
+    "#db2777",
+    "#0891b2",
+    "#65a30d",
+    "#9333ea",
+    "#dc2626",
+    "#ca8a04"
+];
+
+// CORRECT DIALOGUES
+
+const goodDialogues = [
+    "🔥 Excellent! Your brain is super sharp!",
+    "🌟 Fantastic! You are a genius!",
+    "🚀 Amazing! Keep moving forward!",
+    "💎 Brilliant! Your memory is powerful!",
+    "👏 Outstanding! You are doing great!",
+    "⚡ Super! Nothing can stop you!",
+    "🎯 Perfect! You nailed it!",
+    "👑 Champion! Keep going!",
+    "🏆 Wonderful! Almost there!",
+    "🎉 Incredible! You completed all levels!"
+];
+
+// WRONG DIALOGUES
+
+const badDialogues = [
+    "😅 Oops! Wrong answer! Focus better!",
+    "🤔 Not correct! Trust your memory!",
+    "💪 Don't worry! Learn from mistakes!",
+    "😮 Oh no! Better luck next time!",
+    "🧠 Train your brain and try again!"
+];
+
+
+// START GAME
+
+function startGame() {
+
+    player = document.getElementById("playerName")
+    .value.trim();
+
+    if(player === "") {
+        alert("Please enter your name!");
+        return;
+    }
+
+    document.getElementById("startScreen")
+    .classList.add("hidden");
+
+    document.getElementById("gameScreen")
+    .classList.remove("hidden");
+
+    document.getElementById("playerDisplay")
+    .innerText = player;
+
+    level = 1;
+    score = 0;
+    gameEnded = false;
+
+    updateStats();
+    nextLevel();
+}
+
+
+// UPDATE SCORE AND LEVEL
+
+function updateStats() {
+
+    document.getElementById("level").innerText = level;
+
+    document.getElementById("score").innerText = score;
+
+    document.getElementById("progressBar").style.width =
+    ((level - 1) / 10 * 100) + "%";
+
+}
+
+
+// GENERATE RANDOM NUMBERS
+
+function generateNumbers() {
+
+    numbers = "";
+
+    let length = level + 2;
+
+    for(let i = 0; i < length; i++) {
+
+        numbers += Math.floor(Math.random() * 10);
+
+    }
+
+}
+
+
+// START NEXT LEVEL
+
+function nextLevel() {
+
+    if(level > 10) {
+        winGame();
+        return;
+    }
+
+    clearInterval(timerInterval);
+
+    updateStats();
+
+    let color = levelColors[level - 1];
+
+    document.getElementById("numberBox").style.background =
+    color;
+
+    document.getElementById("numberBox").style.borderColor =
+    "#ffffff";
+
+    document.getElementById("levelTitle").style.color =
+    color;
+
+    document.getElementById("levelTitle").innerText =
+    "LEVEL " + level;
+
+    document.getElementById("instruction").innerText =
+    "Observe the numbers carefully!";
+
+    document.getElementById("message").innerText = "";
+
+    document.getElementById("answerSection")
+    .classList.add("hidden");
+
+    document.getElementById("numberBox")
+    .classList.remove("hidden");
+
+    document.getElementById("answerInput").value = "";
+
+    generateNumbers();
+
+    document.getElementById("numberBox").innerText =
+    numbers;
+
+    // OBSERVATION TIME: 5 SECONDS
+
+    timeLeft = 5;
+    phase = "observe";
+
+    document.getElementById("timer").innerText =
+    "👀 OBSERVE TIME: " + timeLeft + " SEC";
+
+    startTimer(observationFinished);
+
+}
+
+
+// TIMER FUNCTION
+
+function startTimer(callback) {
+
+    clearInterval(timerInterval);
+
+    timerInterval = setInterval(function() {
+
+        timeLeft--;
+
+        document.getElementById("timer").innerText =
+        (phase === "observe" ? "👀 OBSERVE TIME: " :
+        "⏳ SUBMIT TIME: ") + timeLeft + " SEC";
+
+        if(timeLeft <= 0) {
+
+            clearInterval(timerInterval);
+
+            callback();
+
+        }
+
+    }, 1000);
+
+}
+
+
+// OBSERVATION COMPLETED
+
+function observationFinished() {
+
+    if(gameEnded) return;
+
+    document.getElementById("numberBox")
+    .classList.add("hidden");
+
+    document.getElementById("instruction").innerText =
+    "Enter the numbers in the same order!";
+
+    document.getElementById("answerSection")
+    .classList.remove("hidden");
+
+    document.getElementById("answerInput").value = "";
+
+    document.getElementById("answerInput").focus();
+
+    // ANSWER TIME: 5 SECONDS
+
+    timeLeft = 5;
+    phase = "answer";
+
+    document.getElementById("timer").innerText =
+    "⏳ SUBMIT TIME: 5 SEC";
+
+    startTimer(timeOver);
+
+}
+
+
+// CHECK ANSWER
+
+function submitAnswer() {
+
+    if(gameEnded || phase !== "answer") return;
+
+    let userAnswer = document.getElementById("answerInput")
+    .value.trim();
+
+    if(userAnswer === "") {
+        alert("Please enter your answer!");
+        return;
+    }
+
+    if(!/^[0-9]+$/.test(userAnswer)) {
+        alert("Enter numbers only!");
+        return;
+    }
+
+    clearInterval(timerInterval);
+
+    phase = "checking";
+
+    if(userAnswer === numbers) {
+
+        // CORRECT ANSWER
+
+        score += 10;
+        level++;
+
+        updateStats();
+
+        let dialogue = goodDialogues[level - 2];
+
+        document.getElementById("message").className =
+        "message correct";
+
+        document.getElementById("message").innerText =
+        dialogue + " +10 POINTS!";
+
+        document.getElementById("answerSection")
+        .classList.add("hidden");
+
+        document.getElementById("timer").innerText =
+        "✅ CORRECT ANSWER!";
+
+        if(level > 10) {
+
+            document.getElementById("progressBar").style.width =
+            "100%";
+
+            setTimeout(winGame, 1800);
+
+        } else {
+
+            setTimeout(nextLevel, 1800);
+
+        }
+
+    } else {
+
+        // WRONG ANSWER
+
+        score -= 5;
+
+        level = Math.max(1, level - 1);
+
+        updateStats();
+
+        document.getElementById("message").className =
+        "message wrong";
+
+        let dialogue = badDialogues[
+            Math.floor(Math.random() * badDialogues.length)
+        ];
+
+        document.getElementById("message").innerText =
+        dialogue + " -5 POINTS! Level decreased!";
+
+        document.getElementById("timer").innerText =
+        "❌ WRONG ANSWER!";
+
+        document.getElementById("answerSection")
+        .classList.add("hidden");
+
+        setTimeout(function() {
+            gameOver("Wrong answer! Game restarted from the beginning.");
+        }, 2000);
+
+    }
+
+}
+
+
+// TIME OVER
+
+function timeOver() {
+
+    if(gameEnded) return;
+
+    gameEnded = true;
+
+    document.getElementById("message").className =
+    "message wrong";
+
+    document.getElementById("message").innerText =
+    "⏰ TIME OVER! You missed the deadline!";
+
+    document.getElementById("timer").innerText =
+    "TIME UP!";
+
+    gameOver("Time over! You must restart the game.");
+
+}
+
+
+// GAME OVER
+
+function gameOver(reason) {
+
+    if(gameEnded && document.getElementById("result")
+    .classList.contains("hidden") === false) return;
+
+    gameEnded = true;
+
+    clearInterval(timerInterval);
+
+    showResult("GAME OVER!", reason);
+
+}
+
+
+// WIN GAME
+
+function winGame() {
+
+    if(gameEnded) return;
+
+    gameEnded = true;
+
+    clearInterval(timerInterval);
+
+    showResult(
+        "🏆 YOU ARE THE CHAMPION!",
+        "Congratulations! You completed all 10 levels!"
+    );
+
+}
+
+
+// DISPLAY FINAL RESULT
+
+function showResult(title, message) {
+
+    clearInterval(timerInterval);
+
+    document.getElementById("gameScreen")
+    .classList.add("hidden");
+
+    document.getElementById("result")
+    .classList.remove("hidden");
+
+    document.getElementById("resultTitle").innerText =
+    title;
+
+    document.getElementById("finalName").innerText =
+    "PLAYER: " + player;
+
+    document.getElementById("finalScore").innerText =
+    score + " POINTS";
+
+    document.getElementById("finalLevel").innerText =
+    "Level Reached: " + level;
+
+    document.getElementById("finalMessage").innerText =
+    message;
+
+}
+
+
+// RESTART GAME
+
+function restartGame() {
+
+    clearInterval(timerInterval);
+
+    level = 1;
+    score = 0;
+    numbers = "";
+    gameEnded = false;
+    phase = "";
+
+    document.getElementById("result")
+    .classList.add("hidden");
+
+    document.getElementById("gameScreen")
+    .classList.remove("hidden");
+
+    updateStats();
+
+    nextLevel();
+
+}
+
+</script>
+
+</body>
+</html>
